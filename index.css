@@ -1,0 +1,342 @@
+:root {
+  --background-color: #1a1a2e;
+  --card-background: #16213e;
+  --text-color: #e0e0e0;
+  --primary-color: #0f3460;
+  --primary-accent-color: #e94560;
+  --border-color: #0f3460;
+  --button-hover-bg: #533483;
+  --highlight-color: #39b8ff;
+  --font-family: 'Noto Sans KR', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Prevent scroll chaining from wheel events on cards */
+  overscroll-behavior: contain;
+}
+
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  padding: 0.25rem;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem; /* Add horizontal padding for breathing room */
+}
+
+.main-area-container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.main-card-side-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.font-size-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: var(--card-background);
+    padding: 0.25rem 0.5rem;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.font-size-controls .control-button {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+}
+
+.font-size-display {
+    min-width: 40px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.file-input-label {
+  background-color: var(--primary-accent-color);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  text-align: center;
+}
+
+.file-input-label:hover {
+  background-color: #d83a56;
+  transform: translateY(-2px);
+}
+
+.main-card-wrapper {
+  flex-basis: calc(50% - 0.5rem);
+  flex-shrink: 0;
+}
+
+.aux-cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+  align-items: stretch; /* Ensure all wrappers in a row have the same height */
+}
+
+.card-wrapper {
+  flex-basis: calc(25% - 0.75rem); /* Force 4 columns */
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom-row-wrapper {
+  justify-content: flex-end; /* This aligns the card to the bottom */
+}
+
+.card {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  min-height: 120px;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(233, 69, 96, 0.3);
+  border-color: var(--primary-accent-color);
+}
+
+.card.highlighted {
+  border-color: var(--highlight-color);
+  box-shadow: 0 0 15px rgba(57, 184, 255, 0.5);
+}
+
+.main-card {
+  width: 100%;
+}
+
+.card-content {
+  flex-grow: 1;
+  word-break: break-word;
+}
+
+.card-question-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.card-header {
+  font-weight: bold;
+  color: var(--primary-accent-color);
+  font-size: 1.2em;
+  cursor: text;
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0; /* Prevent number from being squished */
+}
+
+.card-header:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.card-header-input {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--primary-accent-color);
+    border-radius: 4px;
+    color: var(--text-color);
+    font-size: 1.2em;
+    font-weight: bold;
+    width: 100px;
+    padding: 2px 4px;
+    font-family: inherit;
+    outline: none;
+}
+
+.card-question {
+  margin-top: 0;
+}
+
+.card-answer {
+  margin-top: 0.5rem;
+  color: #a0a0a0;
+  font-style: italic;
+  white-space: pre-wrap;
+}
+
+.card-controls {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 4px;
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+  cursor: default;
+  z-index: 10;
+}
+
+.main-card .card-controls {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.card:not(.main-card) .card-controls {
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+.card:hover .card-controls {
+  opacity: 1;
+  visibility: visible;
+}
+
+.control-button {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 1.2rem;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.control-button:hover {
+  background-color: var(--button-hover-bg);
+}
+
+.nav-button {
+  position: absolute;
+  z-index: 5;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+}
+
+.card:hover .nav-button {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-button:hover {
+  background-color: var(--button-hover-bg);
+  transform: scale(1.1) translateY(-50%);
+}
+
+.nav-button.left {
+  top: 50%;
+  left: 0.5rem;
+  transform: translateY(-50%);
+}
+.nav-button.right {
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+}
+
+
+.copy-button {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: bold;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.card:not(.main-card):hover .copy-button {
+  opacity: 1;
+  visibility: visible;
+}
+
+.copy-button:hover {
+  background-color: var(--button-hover-bg);
+  transform: translateX(-50%) scale(1.05);
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  font-style: italic;
+  color: #666;
+  user-select: none;
+}
